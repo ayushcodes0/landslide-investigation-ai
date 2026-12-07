@@ -359,11 +359,8 @@ def _monte_carlo_section() -> None:
     section(4, "Uncertainty", "Repeat the calculation many times to get a range.")
     ensemble = st.session_state.get("llm_ensemble") or {}
     has_ensemble = bool(ensemble.get("vertical")) and bool(ensemble.get("horizontal"))
-    modes = (["LLM ensemble (paper)"] if has_ensemble else []) + ["Parametric"]
+    modes = (["LLM ensemble (paper)"] if has_ensemble else []) + ["Monte Carlo"]
     mode = st.radio("Mode", modes, horizontal=True, label_visibility="collapsed")
-    if not has_ensemble:
-        st.caption("No LLM ensemble in this session, so the paper's 30-response method is not "
-                   "available. Parametric mode samples the stated size ranges instead.")
     col_a, col_b = st.columns(2)
     n_samples = col_a.number_input("Samples", 1000, 200000,
                                    get_settings().monte_carlo_samples, 1000)

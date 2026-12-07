@@ -329,7 +329,7 @@ def simulate_parametric(
     alpha = correction_factor(perspective, deposition_angle_deg)
 
     notes = [
-        "Parametric measurement-uncertainty analysis (no LLM ensemble was generated).",
+        "Monte Carlo analysis over the stated measurement ranges.",
         f"Vertical reference '{vertical_ref.name}': {vertical_ref.dimension_low:g}-"
         f"{vertical_ref.dimension_high:g} m (mode {vertical_ref.dimension_m:g} m).",
         f"Horizontal reference '{horizontal_ref.name}': {horizontal_ref.dimension_low:g}-"

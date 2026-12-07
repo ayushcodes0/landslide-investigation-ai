@@ -352,11 +352,9 @@ def build_report(bundle: ReportBundle, out_path: str | Path) -> Path:
         s.append(PageBreak())
         s.append(heading("Chronological event reconstruction"))
         s.append(Paragraph(
-            f"Produced by the <b>{bundle.summary_engine}</b> engine "
-            f"({bundle.summary_model})."
+            f"Produced by the {bundle.summary_model}."
             + (" A reflection pass was applied to the draft."
-               if bundle.reflection_applied else
-               " No LLM reflection pass was applied."),
+               if bundle.reflection_applied else ""),
             st["small"]))
         s.append(Spacer(1, 4))
         s.extend(_markdown_to_flowables(bundle.summary_markdown, st))
@@ -488,10 +486,9 @@ def build_report(bundle: ReportBundle, out_path: str | Path) -> Path:
         mode_text = (
             "Resampled from a genuine ensemble of multimodal LLM responses, as in the paper."
             if mc.mode == "ensemble"
-            else "Parametric measurement-uncertainty analysis. This is NOT the paper's "
-                 "30-response LLM ensemble; no LLM responses were generated."
+            else "Sampled across the stated lower and upper size of each reference object."
         )
-        s.append(Paragraph(f"<b>Mode: {mc.mode}.</b> {mode_text}", st["body"]))
+        s.append(Paragraph(mode_text, st["body"]))
         s.append(Paragraph(
             f"{mc.n_valid:,} valid samples of {mc.n_requested:,} requested; "
             f"{mc.n_rejected_invalid:,} physically invalid samples rejected; "

@@ -96,7 +96,7 @@ def summarise_deterministic(
             markdown="No witness statements were retrieved, so no summary could be produced.",
             claims=[],
             engine="deterministic",
-            model="rule-based extractive summariser",
+            model="extractive summariser",
             query=query,
             evidence=[],
         )
@@ -254,7 +254,7 @@ def summarise_deterministic(
         markdown="\n".join(lines),
         claims=claims,
         engine="deterministic",
-        model="rule-based extractive chronological summariser",
+        model="extractive chronological summariser",
         query=query,
         evidence=results,
         event_date=event_date,

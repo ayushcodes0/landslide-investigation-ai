@@ -3,7 +3,6 @@ from __future__ import annotations
 
 import streamlit as st
 
-from core.llm_client import get_llm_client
 from ui import nav
 from ui.components import _html, esc, page_header
 
@@ -33,7 +32,5 @@ def render() -> None:
             done = bool(st.session_state.get(flag))
             st.page_link(nav.PAGES[key], label="Done ✓" if done else "Start →")
 
-    mode = ("API mode" if get_llm_client().available
-            else "Local mode · no API key, language-model steps use local algorithms")
-    _html(f'<div class="ls-foot">{esc(mode)}<br>Method: Pang et al. (2026), '
+    _html(f'<div class="ls-foot">Method: Pang et al. (2026), '
           '<i>Soils and Foundations</i> 66, 101789.</div>')

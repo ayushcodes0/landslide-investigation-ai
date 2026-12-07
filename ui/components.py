@@ -16,10 +16,10 @@ from ui.theme import plotly_layout
 SOURCE_LABELS = {
     "model": "fine-tuned YOLOv8n-Seg model",
     "llm": "language model",
-    "deterministic": "local rule-based algorithm (no LLM)",
+    "deterministic": "extractive timeline engine",
     "coco-prior": "COCO detection with a standard size prior",
     "manual": "manual input",
-    "parametric": "parametric sampling of the stated ranges (no LLM ensemble)",
+    "parametric": "Monte Carlo sampling of the stated ranges",
     "ensemble": "resampled LLM responses",
     "csv": "CSV rainfall data",
     "open-meteo-era5": "Open-Meteo ERA5 reanalysis",
