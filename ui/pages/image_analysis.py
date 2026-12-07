@@ -17,6 +17,7 @@ from core.geometry_calculator import (
     vertical_pixel_scale,
 )
 from core.llm_client import get_llm_client
+from core.photo_check import check_photo
 from core.monte_carlo import simulate_from_ensemble, simulate_parametric
 from core.reference_detection import (
     HORIZONTAL_PRIORS,
@@ -24,6 +25,7 @@ from core.reference_detection import (
     VERTICAL_PRIORS,
     ReferenceObject,
     build_llm_ensemble,
+    detect_coco_objects,
     propose_from_coco,
 )
 from core.state import log_activity, reset_module_b
@@ -63,6 +65,15 @@ def _run_segmentation(path: Path, conf: float) -> None:
     reset_module_b()
     with st.spinner("Segmenting"):
         seg = segment_image(path, conf=conf)
+        try:
+            coco = detect_coco_objects(str(path), conf=0.30)
+        except Exception:  # noqa: BLE001 - the gate must never block a valid photo
+            coco = []
+    verdict = check_photo(seg, coco)
+    if not verdict.ok:
+        st.session_state.photo_rejected = (verdict.title, verdict.message)
+        log_activity(f"Rejected {path.name}: {verdict.title}")
+        return
     st.session_state.image_path = str(path)
     st.session_state.segmentation = seg
     st.session_state.images_processed += 1
@@ -416,7 +427,18 @@ def _monte_carlo_section() -> None:
             st.caption(note)
 
 
+@st.dialog("Wrong image")
+def _rejected_dialog(title: str, message: str) -> None:
+    st.markdown(f"**{title}**")
+    st.write(message)
+    if st.button("OK", type="primary"):
+        st.rerun()
+
+
 def render() -> None:
+    rejected = st.session_state.pop("photo_rejected", None)
+    if rejected:
+        _rejected_dialog(*rejected)
     page_header("Step 2 of 4", "Site photograph",
                 "Find the scar and debris, set the scale, estimate the debris volume.")
     _upload_section()
