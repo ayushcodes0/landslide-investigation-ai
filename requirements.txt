@@ -1,0 +1,51 @@
+# Urban Landslide Investigation AI — pinned to the versions this project was
+# built and tested against on Python 3.12 (macOS arm64, 07 December 2026).
+# Every version below is the one `pytest` passed on; see README.md.
+
+# CPU-only PyTorch wheels (keeps the Streamlit Cloud install small)
+--extra-index-url https://download.pytorch.org/whl/cpu
+
+# ---- Frontend -------------------------------------------------------------
+streamlit==1.68.0
+plotly==7.2.0
+
+# ---- Core numerics --------------------------------------------------------
+numpy==2.2.6
+pandas==3.1.2
+scipy==1.18.1
+scikit-learn==1.9.1
+
+# ---- Module A: document parsing, OCR, RAG ---------------------------------
+pymupdf==2.2
+pdfplumber==0.11.11
+pytesseract==0.3.13
+pillow==13.0.0
+faiss-cpu==1.16.1
+sentence-transformers==6.3.0
+rank-bm25==0.2.2
+transformers==5.26.0
+torch==2.15.0
+torchvision==0.29.2
+
+# ---- Module A: evaluation -------------------------------------------------
+rouge-score==0.1.2
+bert-score==0.3.13
+
+# ---- Module B: segmentation and vision ------------------------------------
+ultralytics==8.4.123
+opencv-python-headless==5.1.0.95
+
+# ---- Module C: geocoding and rainfall -------------------------------------
+requests==2.34.2
+
+# ---- Module D: reporting --------------------------------------------------
+reportlab==5.1.3
+matplotlib==3.11.2
+
+# ---- LLM access (optional at runtime; the app runs without a key) ---------
+openai==3.65.0
+python-dotenv==1.2.4
+
+# ---- Tests and deliverables ----------------------------------------------
+pytest==9.2.0
+python-pptx==1.0.2

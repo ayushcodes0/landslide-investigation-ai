@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "landslide-ai",
+      "runtimeExecutable": "/Users/ayushsingh/Desktop/landslide-investigation-ai/.venv/bin/streamlit",
+      "runtimeArgs": ["run", "app.py", "--server.port", "8512", "--server.headless", "true"],
+      "port": 8512
+    }
+  ]
+}
